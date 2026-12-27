@@ -1,0 +1,73 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "The Lindelof hypothesis from the Riemann hypothesis (Littlewood 1912): Titchmarsh, The Theory of the Riemann Zeta-Function (2nd ed.), section 14.2, the consequence of Theorem 14.2 stated in italics after (14.2.6): the truth of the Lindelöf hypothesis follows from that of the Riemann hypothesis; the ",
+    "description": "For every real eps > 0 there is a constant C, depending on eps, such that |zeta(1/2 + it)| <= C (1 + |t|)^eps for all real t; this is the Lindelöf hypothesis for the Riemann zeta function. Littlewood (1912) and Titchmarsh (section 14.2) derive it by assuming the Riemann hypothesis. The Lean theorem has no such hypothesis: it applies the conditional theorem to a Lean proof of Mathlib's RiemannHypothesis from the artin-lean development (OAI.NumberTheory.ExtendedRiemannHypothesis). The conditional argument is ported from markprizmic1-source/lindelof-rh-lean.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11M06",
+      "11M26"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The Lindelof hypothesis from the Riemann hypothesis (Littlewood 1912)",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "Titchmarsh, The Theory of the Riemann Zeta-Function (2nd ed.), section 14.2, the consequence of Theorem 14.2 stated in italics after (14.2.6): the truth of the Lindelöf hypothesis follows from that of the Riemann hypothesis; the Lindelöf hypothesis is defined in section 13.1. Titchmarsh credits Theorem 14.2 to Littlewood.. The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/markprizmic1-source/lindelof-rh-lean/tree/3c597f5e78ea099d6c3e5ab3c1d7fde87ad4b03d",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. Taken (MIT, Mark Vladimir Prizmic): the five modules Eta, Crude, ThreeCircles, Bounds and Main of LindelofRH, now in ClaimProof/LindelofRH. Compared with that commit, the only changes are import paths rewritten from LindelofRH.* to ClaimProof.LindelofRH.*; the licence text is identical. The final statement is the source's lindeloef_hypothesis_of_riemannHypothesis without its hypothesis hRH, which ClaimProof.lean supplies from artin-lean. Eta.lean says its lemmas come from the same author's markprizmic1-source/oeis-conjecture-proofs, branch palomar-density-hypothesis."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "Titchmarsh, The Theory of the Riemann Zeta-Function (2nd ed.), section 14.2, the consequence of Theorem 14.2 stated in italics after (14.2.6): the truth of the Lindelöf hypothesis follows from that of the Riemann hypothesis; the Lindelöf hypothesis is defined in section 13.1. Titchmarsh credits Theorem 14.2 to Littlewood.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "(1) The book writes zeta(1/2 + it) = O(t^eps) for large t; the claim bounds zeta(1/2 + it) by C (1 + |t|)^eps for all real t. The two are equivalent, since zeta is continuous on the critical line and zeta(conj s) = conj zeta(s). (2) Only the Lindelöf hypothesis on the line Re s = 1/2 is claimed. Not claimed: Theorem 14.2 itself (log zeta(s) = O((log t)^(2 - 2 sigma + eps)) uniformly for 1/2 < sigma_0 <= sigma <= 1), its refinement (14.2.4), and the bounds zeta(s) = O(t^eps) and 1/zeta(s) = O(t^eps) for sigma > 1/2 in (14.2.5) and (14.2.6). (3) The statement was compared with Titchmarsh's text; Littlewood's 1912 note, which is cited for priority, was not consulted."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}

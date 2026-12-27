@@ -1,0 +1,10 @@
+Source: https://github.com/markprizmic1-source/lindelof-rh-lean
+Commit: 3c597f5e78ea099d6c3e5ab3c1d7fde87ad4b03d
+Author: Mark Vladimir Prizmic
+License: MIT (see LICENSE-lindelof-rh-lean)
+
+Files ClaimProof/LindelofRH/{Eta,Crude,ThreeCircles,Bounds,Main}.lean are copied from
+LindelofRH/ in that repository, with imports rewritten from `LindelofRH.*` to
+`ClaimProof.LindelofRH.*` only.  The author notes in Eta.lean that the alternating zeta
+lemmas are also taken from markprizmic1-source/oeis-conjecture-proofs
+(branch palomar-density-hypothesis).
